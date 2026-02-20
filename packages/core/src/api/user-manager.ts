@@ -71,14 +71,15 @@ class UserManager {
     if (!user) return;
   }
 
-  async signup(email: string, password: string) {
+  async signup(email: string, password: string, phoneNumber?: string) {
     email = email.toLowerCase();
 
     const hashedPassword = await this.db.storage().hash(password, email);
     await http.post(`${constants.API_HOST}${ENDPOINTS.signup}`, {
       email,
       password: hashedPassword,
-      client_id: "notesnook"
+      client_id: "notesnook",
+      ...(phoneNumber ? { phone_number: phoneNumber } : {})
     });
     this.db.eventManager.publish(EVENTS.userSignedUp);
     return await this._login({ email, password, hashedPassword });

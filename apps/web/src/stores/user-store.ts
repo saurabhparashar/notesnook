@@ -144,10 +144,10 @@ class UserStore extends BaseStore<UserStore> {
     }
   };
 
-  signup = (form: { email: string; password: string }) => {
+  signup = (form: { email: string; password: string; "phone-number"?: string }) => {
     this.set((state) => (state.isSigningIn = true));
     return db.user
-      .signup(form.email.toLowerCase(), form.password)
+      .signup(form.email.toLowerCase(), form.password, form["phone-number"])
       .then(() => {
         return this.init();
       })

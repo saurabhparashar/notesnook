@@ -61,6 +61,7 @@ type MFALoginFormData = {
 type SignupFormData = EmailFormData &
   PasswordFormData & {
     "confirm-password": string;
+    "phone-number"?: string;
   };
 
 type AccountRecoveryFormData = {
@@ -400,6 +401,14 @@ function Signup(props: BaseAuthComponentProps<"signup">) {
             label={strings.enterEmailAddress()}
             autoFocus
             defaultValue={form?.email}
+          />
+          <AuthField
+            id="phone-number"
+            type="tel"
+            autoComplete="tel"
+            label={strings.phoneNumber()}
+            defaultValue={form?.["phone-number"]}
+            required={false}
           />
           <AuthField
             id="password"
