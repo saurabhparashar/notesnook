@@ -66,6 +66,8 @@ export const Signup = ({
   const emailInputRef = useRef<TextInput>(null);
   const passwordInputRef = useRef<TextInput>(null);
   const password = useRef<string>(undefined);
+  const phoneNumber = useRef<string>(undefined);
+  const phoneInputRef = useRef<TextInput>(null);
   const confirmPasswordInputRef = useRef<TextInput>(null);
   const confirmPassword = useRef<string>(undefined);
   const [error, setError] = useState(false);
@@ -98,7 +100,7 @@ export const Signup = ({
     setLoading(true);
     try {
       setCurrentStep(SignupSteps.createAccount);
-      await db.user.signup(email.current!.toLowerCase(), password.current!);
+      await db.user.signup(email.current!.toLowerCase(), password.current!, phoneNumber.current || undefined);
       let user = await db.user.getUser();
       setUser(user);
       setLastSynced(await db.lastSynced());
@@ -234,6 +236,30 @@ export const Signup = ({
                   blurOnSubmit={false}
                   onSubmit={() => {
                     if (!email.current) return;
+                    phoneInputRef.current?.focus();
+                  }}
+                />
+
+                <Input
+                  fwdRef={phoneInputRef}
+                  onChangeText={(value) => {
+                    phoneNumber.current = value;
+                  }}
+                  defaultValue={phoneNumber.current}
+                  testID="input.phoneNumber"
+                  onErrorCheck={(e) => setError(e)}
+                  returnKeyLabel="Next"
+                  returnKeyType="next"
+                  autoComplete="tel"
+                  validationType="phonenumber"
+                  autoCorrect={false}
+                  autoCapitalize="none"
+                  keyboardType="phone-pad"
+                  errorMessage={strings.enterValidPhone()}
+                  placeholder={strings.phoneNumber()}
+                  blurOnSubmit={false}
+                  onSubmit={() => {
+                    if (!phoneNumber.current) return;
                     passwordInputRef.current?.focus();
                   }}
                 />
